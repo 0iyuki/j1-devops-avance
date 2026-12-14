@@ -28,10 +28,20 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Construire et pousser l'image
-        run: |
-          docker build --build-arg VERSION=$TAG -t $IMAGE:$TAG app
-          docker push $IMAGE:$TAG
+      - name: Construire l'image
+        run: docker build --build-arg VERSION=$TAG -t $IMAGE:$TAG app
+
+      - name: Scanner l'image avec Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ env.TAG }}
+          format: table
+          severity: HIGH,CRITICAL
+          ignore-unfixed: "true"
+          exit-code: "1"
+
+      - name: Pousser l'image
+        run: docker push $IMAGE:$TAG
 
       - name: Écrire le nouveau tag dans git
         run: |
