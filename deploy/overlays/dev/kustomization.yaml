@@ -1,7 +1,9 @@
 namespace: dev
 resources:
-  - ../../base
+- ../../base
 images:
-  - name: api
-    newName: api
-    newTag: initial
+- name: api
+  newName: ghcr.io/0iyuki/j1-devops-avance
+  newTag: fdf127ec
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
