@@ -1,4 +1,4 @@
-# Image de base volontairement ancienne : elle sera corrigée plus tard dans le cours.
+# Nouvelle image de base.
 FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt .
