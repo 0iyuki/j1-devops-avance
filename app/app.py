@@ -7,7 +7,7 @@ from flask import Flask, jsonify, request
 from prometheus_client import (CONTENT_TYPE_LATEST, CollectorRegistry, Counter,
                                Histogram, generate_latest)
 
-# Routes techniques : elles ne comptent ni dans les requêtes ni dans la latence.
+# Routes techniques : elles ne comptent ni dans les requêtes ni dans la latence
 NON_COMPTEES = ("/metrics", "/healthz", "/chaos")
 
 
