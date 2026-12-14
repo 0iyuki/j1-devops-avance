@@ -7,4 +7,4 @@ resources:
 images:
 - name: api
   newName: ghcr.io/0iyuki/j1-devops-avance
-  newTag: "4588e244"
+  newTag: 7665c246
