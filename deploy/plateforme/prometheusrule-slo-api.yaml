@@ -1,0 +1,25 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: slo-api-dev
+  namespace: supervision
+  labels:
+    release: supervision
+spec:
+  groups:
+    - name: slo.api.dev
+      rules:
+        - record: api:http_requests_5xx_ratio:rate2m
+          expr: >
+            sum(rate(http_requests_total{namespace="dev",status=~"5.."}[2m]))
+            /
+            clamp_min(sum(rate(http_requests_total{namespace="dev"}[2m])), 1e-9)
+        - alert: BudgetErreurApi
+          expr: api:http_requests_5xx_ratio:rate2m > 0.144
+          for: 1m
+          labels:
+            severity: warning
+            namespace: dev
+          annotations:
+            summary: "Burn rate du budget d'erreur API (dev) trop élevé"
+            description: "La part de réponses 5xx dans dev sur 2m ({{ $value | humanizePercentage }}) dépasse 14,4x le budget d'erreur de 1 % (seuil : 14,4 %)."
