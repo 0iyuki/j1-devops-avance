@@ -1,0 +1,10 @@
+namespace: prod
+resources:
+  - ../../base
+replicas:
+  - name: api
+    count: 2
+images:
+  - name: api
+    newName: api
+    newTag: initial

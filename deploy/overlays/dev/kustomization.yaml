@@ -1,0 +1,7 @@
+namespace: dev
+resources:
+  - ../../base
+images:
+  - name: api
+    newName: api
+    newTag: initial
